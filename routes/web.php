@@ -1,9 +1,15 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserPhotoboothController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+
+// Public Photobooth Routes
+Route::get('/photobooth', [UserPhotoboothController::class, 'index'])->name('photobooth');
+Route::post('/api/photobooth', [UserPhotoboothController::class, 'store'])->name('api.photobooth');
+Route::get('/photobooth/download/{filename}', [UserPhotoboothController::class, 'download'])->name('photobooth.download');
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
